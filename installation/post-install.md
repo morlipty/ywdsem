@@ -43,21 +43,30 @@ systemctl enable NetworkManager dnscrypt-proxy
 
 ---
 
-## 1. ZRAM setup
+## 1. ZSWAP setup
 
-Create zram-generator config
+Swap file creation
 
 ```sh
-# /etc/systemd/zram-generator.conf
-[zram0]
-zram-size = ram / 2
+sudo mkswap -U clear --size 4G --file /swapfile
 ```
 
-Reload daemon and start zram service
+Create a swap unit
+
+```sh
+#/etc/systemd/system/swapfile.swap
+[Swap]
+What=/swapfile
+
+[Install]
+WantedBy=swap.target
+```
+
+Reload daemon and start swapfile service
 
 ```sh
 systemctl daemon-reload
-systemctl start systemd-zram-setup@zram0.service
+systemctl enable swapfile.swap
 ```
 
 ---

@@ -60,6 +60,10 @@ o.splitbelow = true
 o.splitright = true
 o.splitkeep = 'screen'
 
+-- Disable netrw
+g.loaded_netrw = 1
+g.loaded_netrwPlugin = 1
+
 -- Disable built in providers
 g.loaded_ruby_provider = 0
 g.loaded_perl_provider = 0

@@ -4,7 +4,6 @@ firewalld
 keyd
 NetworkManager
 plasmalogin
-thermald
 tlp-pd
 tlp
 fstrim.timer

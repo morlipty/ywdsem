@@ -5,7 +5,6 @@ zip
 unzip
 7zip
 unrar
-aria2
 man-db
 strace
 nvme-cli

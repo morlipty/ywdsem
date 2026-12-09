@@ -11,3 +11,5 @@ nvme-cli
 tealdeer
 tailspin
 man-pages
+wl-clipboard
+pacman-contrib

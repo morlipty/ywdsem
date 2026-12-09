@@ -1,6 +1,5 @@
 plasma-meta
 kdeconnect
-kdiskmark
 gucharmap
 sshfs
 gwenview
@@ -9,4 +8,3 @@ dolphin-plugins
 ffmpegthumbs
 ark
 filelight
-partitionmanager

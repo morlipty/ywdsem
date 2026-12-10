@@ -6,10 +6,10 @@ local function augroup(name)
 end
 
 -- Highlight text on yank
-autocmd('TextYankPost', {
+autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = augroup('highlight_text_on_yank'),
   callback = function()
-    vim.hl.on_yank({ timeout = 400 })
+    vim.hl.hl_op({ timeout = 400 })
   end,
 })
 

@@ -11,12 +11,6 @@ map('n', '<C-u>', '<C-u>zz')
 map('n', 'n', 'nzzzv')
 map('n', 'N', 'Nzzzv')
 
--- Motion and search
-map('n', '<C-h>', '^')
-map({ 'n', 'x' }, '<C-j>', '5j')
-map({ 'n', 'x' }, '<C-k>', '5k')
-map('n', '<C-l>', '$')
-
 -- Better movement in insert mode
 map('i', '<M-h>', '<Left>')
 map('i', '<M-j>', '<Down>')

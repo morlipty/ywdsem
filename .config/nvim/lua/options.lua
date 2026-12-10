@@ -60,12 +60,28 @@ o.splitbelow = true
 o.splitright = true
 o.splitkeep = 'screen'
 
--- Disable netrw
-g.loaded_netrw = 1
-g.loaded_netrwPlugin = 1
-
 -- Disable built in providers
 g.loaded_ruby_provider = 0
 g.loaded_perl_provider = 0
 g.loaded_node_provider = 0
 g.loaded_python3_provider = 0
+
+-- Diagnostics configuration
+vim.diagnostic.config({
+  severity_sort = true,
+  virtual_text = {
+    spacing = 2,
+    prefix = '●',
+  },
+  float = {
+    source = true,
+  },
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '󰅚 ',
+      [vim.diagnostic.severity.WARN] = '󰀪 ',
+      [vim.diagnostic.severity.INFO] = '󰋽 ',
+      [vim.diagnostic.severity.HINT] = '󰌶 ',
+    },
+  },
+})

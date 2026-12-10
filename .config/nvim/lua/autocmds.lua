@@ -5,16 +5,16 @@ local function augroup(name)
   return api.nvim_create_augroup(name, { clear = true })
 end
 
--- Highlight text on yank
 autocmd({ 'TextYankPost', 'TextPutPost' }, {
-  group = augroup('highlight_text_on_yank'),
+  desc = 'Highlight text on yank and put',
+  group = augroup('highlight_text_on_yank_and_put'),
   callback = function()
     vim.hl.hl_op({ timeout = 400 })
   end,
 })
 
--- Enable Tree-sitter
 autocmd('FileType', {
+  desc = 'Enable treesitter',
   group = augroup('treesitter'),
   callback = function(ev)
     if pcall(vim.treesitter.start, ev.buf) then
@@ -26,6 +26,7 @@ autocmd('FileType', {
 
 -- Restore cursor position after reopening file
 autocmd('BufWinEnter', {
+  desc = 'Restore cursor position after reopening file',
   group = augroup('restore_position'),
   callback = function(ev)
     local mark = api.nvim_buf_get_mark(ev.buf, '"')
@@ -36,8 +37,8 @@ autocmd('BufWinEnter', {
   end,
 })
 
--- Automatically enable spell checking for specified filetypes
 autocmd('FileType', {
+  desc = 'Automatically enable spell checking for specified filetypes',
   group = augroup('spell'),
   pattern = { 'gitcommit', 'markdown' },
   callback = function()

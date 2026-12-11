@@ -1,8 +1,10 @@
-local b = vim.b
 local autocmd = vim.api.nvim_create_autocmd
-local fn_mode = vim.fn.mode
 
 local function update_lsp_client_names(ev)
+  if not vim.api.nvim_buf_is_valid(ev.buf) then
+    return
+  end
+
   local clients = vim.lsp.get_clients({ bufnr = ev.buf })
 
   local detaching_id = ev.event == 'LspDetach' and ev.data.client_id
@@ -14,7 +16,9 @@ local function update_lsp_client_names(ev)
     end
   end
 
-  b[ev.buf].lsp_client_names = #names > 0 and ' ' .. table.concat(names, ' ') or nil
+  table.sort(names)
+
+  vim.b[ev.buf].lsp_client_names = #names > 0 and ' ' .. table.concat(names, ' ') or nil
 end
 
 autocmd({ 'LspAttach', 'LspDetach' }, { callback = update_lsp_client_names })
@@ -24,7 +28,7 @@ local function mode(name, hl)
 end
 
 -- stylua: ignore start
-local modes = setmetatable({
+local modes = {
   ['n']   = mode('NORMAL', 'Normal'),
   ['v']   = mode('VISUAL', 'Visual'),
   ['V']   = mode('V-LINE', 'Visual'),
@@ -38,22 +42,18 @@ local modes = setmetatable({
   ['r']   = mode('PROMPT', 'Command'),
   ['!']   = mode('  SH  ', 'Command'),
   ['t']   = mode(' TERM ', 'Terminal'),
-}, {
-  __index = function(t, k)
-    t[k] = mode(k, 'Normal')
-    return t[k]
-  end,
-})
+}
 -- stylua: ignore end
 
 function Statusline()
-  return modes[fn_mode()]
-    .. (b.minigit_summary_string or '')
+  local mode_char = vim.api.nvim_get_mode().mode:sub(1, 1)
+  return (modes[mode_char] or modes.n)
+    .. (vim.b.minigit_summary_string or '')
     .. ' '
-    .. (b.minidiff_summary_string or '')
+    .. (vim.b.minidiff_summary_string or '')
     .. '%=%<%F %r%m%h%='
     .. vim.diagnostic.status()
-    .. (b.lsp_client_names or '')
+    .. (vim.b.lsp_client_names or '')
     .. ' %y'
 end
 

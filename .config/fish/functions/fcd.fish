@@ -5,7 +5,7 @@ function fcd
 
     set -l preview (string join '; echo; ' $p_type $p_ls $p_pkg)
 
-    set -l sel (fd -H . / | fzf --style full --preview-window=wrap-word --preview $preview)
+    set -l sel (fd -H -E /proc -E /sys -E /dev -E /run . / | fzf --style full --preview-window=wrap-word --preview $preview)
     or return
 
     if test -d "$sel"

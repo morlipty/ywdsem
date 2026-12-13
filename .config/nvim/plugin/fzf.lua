@@ -6,9 +6,6 @@ local fzf = require('fzf-lua')
 local actions = fzf.actions
 
 fzf.setup({
-  fzf_opts = {
-    ['--layout'] = 'default',
-  },
   keymap = {
     builtin = {
       ['<C-p>'] = 'preview-page-up',
@@ -27,7 +24,7 @@ fzf.setup({
         ['left'] = false,
         ['ctrl-h'] = { fn = actions.git_stage, reload = true },
         ['ctrl-l'] = { fn = actions.git_unstage, reload = true },
-        ['ctrl-i'] = {
+        ['ctrl-y'] = {
           fn = function()
             vim.cmd('Git commit')
           end,

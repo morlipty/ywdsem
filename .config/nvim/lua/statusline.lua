@@ -45,9 +45,13 @@ local modes = {
 }
 -- stylua: ignore end
 
+local function get_mode()
+  local m = vim.api.nvim_get_mode().mode
+  return modes[m:sub(1, 1)] or modes.n
+end
+
 function Statusline()
-  local mode_char = vim.api.nvim_get_mode().mode:sub(1, 1)
-  return (modes[mode_char] or modes.n)
+  return get_mode()
     .. (vim.b.minigit_summary_string or '')
     .. ' '
     .. (vim.b.minidiff_summary_string or '')

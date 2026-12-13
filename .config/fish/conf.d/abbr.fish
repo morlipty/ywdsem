@@ -18,5 +18,5 @@ abbr -ac git -- co checkout
 # package manager
 abbr -a -- yu 'yay -Pw && yay'
 abbr -a -- pacunlock 'sudo rm -i /var/lib/pacman/db.lck'
-abbr -a --set-cursor -- pkglist 'pacman -Qq% | fzf --style full --preview "pacman -Qi {}"'
+abbr -a --set-cursor -- pkglist 'pacman -Qq% | fzf --preview "pacman -Qi {}"'
 abbr -a --set-cursor -- pkghist 'tspin /var/log/pacman.log | rg --color=always "(installed|removed|upgraded%)" | tac | fzf --ansi --no-sort'

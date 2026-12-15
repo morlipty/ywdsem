@@ -117,9 +117,10 @@ echo archlinux > /etc/hostname
 WIRELESS_REGDOM="AM"
 ```
 
-**Disable hardware watchdog**: `/etc/modprobe.d/watchdog.conf`
+**Disable hardware watchdog**
 
-```sh
+```conf /etc/modprobe.d/watchdog.conf
+
 blacklist iTCO_wdt
 blacklist intel_oc_wdt
 ```

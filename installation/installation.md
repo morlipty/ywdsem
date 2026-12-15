@@ -112,15 +112,17 @@ echo archlinux > /etc/hostname
 
 **Wireless regulatory domain**
 
-```conf /etc/conf.d/wireless-regdom
+`/etc/conf.d/wireless-regdom`
 
+```conf
 WIRELESS_REGDOM="AM"
 ```
 
 **Disable hardware watchdog**
 
-```conf /etc/modprobe.d/watchdog.conf
+`/etc/modprobe.d/watchdog.conf`
 
+```conf
 blacklist iTCO_wdt
 blacklist intel_oc_wdt
 ```
@@ -148,8 +150,9 @@ passwd USERNAME
 EDITOR=nvim visudo /etc/sudoers.d/10-wheel
 ```
 
-```conf /etc/sudoers.d/10-wheel
+`/etc/sudoers.d/10-wheel`
 
+```conf
 %wheel ALL=(ALL:ALL) ALL
 ```
 
@@ -170,8 +173,9 @@ mkdir -p /efi/EFI/BOOT
 blkid -s UUID -o value /dev/nvme0n1p2 > /etc/cmdline.d/root.conf
 ```
 
-```conf /etc/cmdline.d/root.conf
+`/etc/cmdline.d/root.conf`
 
+```conf
 rd.luks.name=device-UUID=root root=/dev/mapper/root \
     rw quiet splash sysrq_always_enabled=1 nowatchdog
 ```
@@ -180,8 +184,9 @@ rd.luks.name=device-UUID=root root=/dev/mapper/root \
 
 Uncomment `default_uki` and set:
 
-```conf /etc/mkinitcpio.d/linux.preset
+`/etc/mkinitcpio.d/linux.preset`
 
+```conf
 default_uki="/efi/EFI/BOOT/BOOTX64.EFI"
 ```
 
@@ -189,8 +194,9 @@ Comment out `default_image` if it's still active.
 
 **Add hooks to mkinitcpio, before filesystems**
 
-```conf /etc/mkinitcpio.conf
+`/etc/mkinitcpio.conf`
 
+```conf
 "plymouth sd-encrypt"
 ```
 

@@ -2,8 +2,9 @@
 
 **Point DNS at dnscrypt-proxy**
 
-```conf /etc/resolv.conf
+`/etc/resolv.conf`
 
+```conf
 nameserver 127.0.0.1
 options edns0
 ```
@@ -16,17 +17,18 @@ sudo chattr +i /etc/resolv.conf
 
 **Use iwd as the Wi-Fi backend**
 
-```conf /etc/NetworkManager/conf.d/wifi_backend.conf
+`/etc/NetworkManager/conf.d/wifi_backend.conf`
 
+```conf
 [device]
 wifi.backend=iwd
 ```
 
-- Add cloudflare to dnscrypt-proxy config
-
 **Use Cloudflare in dnscrypt-proxy**
 
-```toml /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+`/etc/dnscrypt-proxy/dnscrypt-proxy.toml`
+
+```toml
 server_names = ['cloudflare']
 ```
 
@@ -54,8 +56,9 @@ sudo mkswap -U clear --size 4G --file /swapfile
 
 **Create the swap unit**
 
-```ini /etc/systemd/system/swapfile.swap
+`/etc/systemd/system/swapfile.swap`
 
+```ini
 [Swap]
 What=/swapfile
 
@@ -76,8 +79,9 @@ systemctl enable --now swapfile.swap
 
 **Uncomment and add in pacman config**
 
-```conf /etc/pacman.conf
+`/etc/pacman.conf`
 
+```conf
 Color
 VerbosePkgLists
 ILoveCandy
@@ -96,7 +100,9 @@ systemctl enable --now keyd
 
 **Configuration**
 
-```conf /etc/keyd/default.conf
+`/etc/keyd/default.conf`
+
+```conf
 
 [ids]
 
@@ -126,8 +132,6 @@ sudo pacman -Syu git
 
 git clone --recurse-submodules https://github.com/morlipty/ywdsem.git
 ```
-
-unordered
 
 **Install yay**
 

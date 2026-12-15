@@ -1,41 +1,42 @@
 ## 0. Network configuration
 
-Fallback to dnscrypt
+**Point DNS at dnscrypt-proxy**
 
-```sh
-# /etc/resolv.conf
+```conf /etc/resolv.conf
+
 nameserver 127.0.0.1
 options edns0
 ```
 
-And make resolv.conf immutable
+**Make `resolv.conf` immutable**
 
 ```sh
 sudo chattr +i /etc/resolv.conf
 ```
 
-Make iwd as wifi backend
+**Use iwd as the Wi-Fi backend**
 
-```sh
-# /etc/NetworkManager/conf.d/wifi_backend.conf
+```conf /etc/NetworkManager/conf.d/wifi_backend.conf
+
 [device]
 wifi.backend=iwd
 ```
 
-Add cloudflare to dnscrypt-proxy config
+- Add cloudflare to dnscrypt-proxy config
 
-```sh
-# /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+**Use Cloudflare in dnscrypt-proxy**
+
+```toml /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 server_names = ['cloudflare']
 ```
 
-Mask wpa_supplicant
+**Mask wpa_supplicant**
 
 ```sh
 systemctl mask wpa_supplicant
 ```
 
-Enable NetworkManager and dnscrypt-proxy
+**Enable the services**
 
 ```sh
 systemctl enable NetworkManager dnscrypt-proxy
@@ -45,16 +46,16 @@ systemctl enable NetworkManager dnscrypt-proxy
 
 ## 1. ZSWAP setup
 
-Swap file creation
+**Create the swap file**
 
 ```sh
 sudo mkswap -U clear --size 4G --file /swapfile
 ```
 
-Create a swap unit
+**Create the swap unit**
 
-```sh
-#/etc/systemd/system/swapfile.swap
+```ini /etc/systemd/system/swapfile.swap
+
 [Swap]
 What=/swapfile
 
@@ -62,21 +63,21 @@ What=/swapfile
 WantedBy=swap.target
 ```
 
-Reload daemon and start swapfile service
+**Reload systemd and start it**
 
 ```sh
 systemctl daemon-reload
-systemctl enable swapfile.swap
+systemctl enable --now swapfile.swap
 ```
 
 ---
 
 ## 2. pacman
 
-Uncomment and add in pacman
+**Uncomment and add in pacman config**
 
-```sh
-# /etc/pacman.conf
+```conf /etc/pacman.conf
+
 Color
 VerbosePkgLists
 ILoveCandy
@@ -86,18 +87,17 @@ ILoveCandy
 
 ## 3. keyd
 
-Install and enable keyd
+**Install and enable**
 
 ```sh
 sudo pacman -Syu keyd
-
 systemctl enable --now keyd
 ```
 
-Configuration
+**Configuration**
 
-```sh
-# /etc/keyd/default.conf
+```conf /etc/keyd/default.conf
+
 [ids]
 
 *
@@ -105,7 +105,11 @@ Configuration
 [main]
 
 capslock = overload(control, esc)
+
+esc = capslock
 ```
+
+**Apply**
 
 ```sh
 sudo keyd reload
@@ -115,7 +119,7 @@ sudo keyd reload
 
 ## 4. Git and yay
 
-Install git and clone dotfiles
+**Install git and clone the dotfiles**
 
 ```sh
 sudo pacman -Syu git
@@ -123,11 +127,12 @@ sudo pacman -Syu git
 git clone --recurse-submodules https://github.com/morlipty/ywdsem.git
 ```
 
-Install yay
+unordered
+
+**Install yay**
 
 ```sh
 git clone https://aur.archlinux.org/yay-bin.git
-
 cd yay-bin
 makepkg -si
 ```

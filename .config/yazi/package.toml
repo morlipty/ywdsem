@@ -18,6 +18,11 @@ use = "yazi-rs/plugins:vcs-files"
 rev = "a2dbdf0"
 hash = "4f2a05edce73aef2bceb2ee2c134c8f2"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:term-cwd"
+rev = "a2dbdf0"
+hash = "ea4d7108bc2c02738ab652064095905f"
+
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
 rev = "38c08d8"

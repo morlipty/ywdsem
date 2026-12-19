@@ -35,6 +35,9 @@ end, {
   desc = 'Visually select changed text',
 })
 
+-- Search inside visually highlighted text
+map('x', 'g/', '<esc>`</\\%V', { silent = false, desc = 'Search inside visual selection' })
+
 -- Toggles
 map('n', '<leader>tw', '<Cmd>setlocal wrap!<CR>', { desc = 'Toggle Wrapping' })
 map('n', '<leader>ts', '<Cmd>setlocal spell!<CR>', { desc = 'Toggle Spell' })

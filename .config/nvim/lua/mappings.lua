@@ -23,9 +23,6 @@ map('n', '<C-Down>', '<C-w>-')
 map('n', '<C-Right>', '<C-w>>')
 map('n', '<C-Left>', '<C-w><')
 
--- Clear highlighting
-map('n', '<Esc>', vim.cmd.nohlsearch)
-
 -- Reselect latest changed, put, or yanked text
 map('n', 'gV', function()
   return '`[' .. vim.fn.getregtype():sub(1, 1) .. '`]'

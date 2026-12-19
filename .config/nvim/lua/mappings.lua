@@ -33,7 +33,7 @@ end, {
 })
 
 -- Search inside visual selection
-map('x', 'g/', '<esc>`</\\%V', { silent = false, desc = 'Search inside visual selection' })
+map('x', 'g/', '<esc>/\\%V', { silent = false, desc = 'Search inside visual selection' })
 
 -- Toggles
 map('n', '<leader>tw', '<Cmd>setlocal wrap!<CR>', { desc = 'Toggle Wrapping' })

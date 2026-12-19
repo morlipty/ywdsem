@@ -12,7 +12,6 @@
   features = catppuccin-mocha
   navigate = true
   line-numbers = true
-  true-color = always
   side-by-side = true
 
 [merge]

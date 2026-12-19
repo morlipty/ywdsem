@@ -6,11 +6,18 @@ local autocmd = vim.api.nvim_create_autocmd
 local mini_ai = require('mini.ai')
 mini_ai.setup({
   custom_textobjects = {
-    F = mini_ai.gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' }),
+    f = mini_ai.gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' }),
     o = mini_ai.gen_spec.treesitter({
       a = { '@conditional.outer', '@loop.outer' },
       i = { '@conditional.inner', '@loop.inner' },
     }),
+    e = {
+      { '%u[%l%d]+%f[^%l%d]', '%f[%S][%l%d]+%f[^%l%d]', '%f[%P][%l%d]+%f[^%l%d]', '^[%l%d]+%f[^%l%d]' },
+      '^().*()$',
+    },
+    u = mini_ai.gen_spec.function_call(),
+    U = mini_ai.gen_spec.function_call({ name_pattern = '[%w_]' }),
+    d = { '%f[%d]%d+' },
   },
   mappings = {
     around_next = 'aN',

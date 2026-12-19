@@ -35,7 +35,7 @@ end, {
   desc = 'Visually select changed text',
 })
 
--- Search inside visually highlighted text
+-- Search inside visual selection
 map('x', 'g/', '<esc>`</\\%V', { silent = false, desc = 'Search inside visual selection' })
 
 -- Toggles

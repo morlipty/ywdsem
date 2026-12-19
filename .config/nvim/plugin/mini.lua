@@ -3,7 +3,22 @@ vim.pack.add({ 'https://github.com/nvim-mini/mini.nvim' })
 local map = vim.keymap.set
 local autocmd = vim.api.nvim_create_autocmd
 
-require('mini.ai').setup()
+local mini_ai = require('mini.ai')
+mini_ai.setup({
+  custom_textobjects = {
+    F = mini_ai.gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' }),
+    o = mini_ai.gen_spec.treesitter({
+      a = { '@conditional.outer', '@loop.outer' },
+      i = { '@conditional.inner', '@loop.inner' },
+    }),
+  },
+  mappings = {
+    around_next = 'aN',
+    inside_next = 'iN',
+    around_last = 'aL',
+    inside_last = 'iL',
+  },
+})
 
 require('mini.align').setup()
 

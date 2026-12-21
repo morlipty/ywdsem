@@ -1,5 +1,3 @@
-local autocmd = vim.api.nvim_create_autocmd
-
 local function update_lsp_client_names(ev)
   if not vim.api.nvim_buf_is_valid(ev.buf) then
     return
@@ -21,7 +19,7 @@ local function update_lsp_client_names(ev)
   vim.b[ev.buf].lsp_client_names = #names > 0 and ' ' .. table.concat(names, ' ') or nil
 end
 
-autocmd({ 'LspAttach', 'LspDetach' }, { callback = update_lsp_client_names })
+vim.api.nvim_create_autocmd({ 'LspAttach', 'LspDetach' }, { callback = update_lsp_client_names })
 
 local function mode(name, hl)
   return '%#Stl' .. hl .. 'Inv#▐%#Stl' .. hl .. '#' .. name .. '%#Stl' .. hl .. 'Inv#▌%* '

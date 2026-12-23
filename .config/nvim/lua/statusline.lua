@@ -22,34 +22,35 @@ end
 vim.api.nvim_create_autocmd({ 'LspAttach', 'LspDetach' }, { callback = update_lsp_client_names })
 
 local function mode(name, hl)
-  return '%#Stl' .. hl .. 'Inv#▐%#Stl' .. hl .. '#' .. name .. '%#Stl' .. hl .. 'Inv#▌%* '
+  return '%#Stl' .. hl .. '# ' .. name .. ' %* '
 end
 
--- stylua: ignore start
-local modes = {
-  ['n']   = mode('NORMAL', 'Normal'),
-  ['v']   = mode('VISUAL', 'Visual'),
-  ['V']   = mode('V-LINE', 'Visual'),
-  ['\22'] = mode('V-BLCK', 'Visual'),
-  ['s']   = mode('SELECT', 'Visual'),
-  ['S']   = mode('S-LINE', 'Visual'),
-  ['\19'] = mode('S-BLCK', 'Visual'),
-  ['i']   = mode('INSERT', 'Insert'),
-  ['R']   = mode('REPLCE', 'Replace'),
-  ['c']   = mode('CMDLIN', 'Command'),
-  ['r']   = mode('PROMPT', 'Command'),
-  ['!']   = mode('  SH  ', 'Command'),
-  ['t']   = mode(' TERM ', 'Terminal'),
-}
--- stylua: ignore end
+local modes = setmetatable({
+  ['n'] = mode('NORMAL', 'Normal'),
+  ['v'] = mode('VISUAL', 'Visual'),
+  ['V'] = mode('V-LINE', 'Visual'),
+  ['\22'] = mode('V-BLOCK', 'Visual'),
+  ['s'] = mode('SELECT', 'Visual'),
+  ['S'] = mode('S-LINE', 'Visual'),
+  ['\19'] = mode('S-BLOCK', 'Visual'),
+  ['i'] = mode('INSERT', 'Insert'),
+  ['R'] = mode('REPLACE', 'Replace'),
+  ['c'] = mode('COMMAND', 'Command'),
+  ['r'] = mode('PROMPT', 'Command'),
+  ['!'] = mode('SHELL', 'Command'),
+  ['t'] = mode('TERMINAL', 'Terminal'),
+}, {
+  __index = function(t, m)
+    local v = rawget(t, m:sub(1, 1)) or rawget(t, 'n')
+    rawset(t, m, v)
+    return v
+  end,
+})
 
-local function get_mode()
-  local m = vim.api.nvim_get_mode().mode
-  return modes[m:sub(1, 1)] or modes.n
-end
+local get_mode_info = vim.api.nvim_get_mode
 
 function Statusline()
-  return get_mode()
+  return modes[get_mode_info().mode]
     .. (vim.b.minigit_summary_string or '')
     .. ' '
     .. (vim.b.minidiff_summary_string or '')

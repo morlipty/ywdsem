@@ -2,6 +2,7 @@
 expanded = true
 
 [memory_graph]
+zswap = true
 cache_memory = true
 
 [processes]

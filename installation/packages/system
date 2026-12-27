@@ -1,0 +1,9 @@
+base
+base-devel
+linux
+linux-firmware
+keyd
+fwupd
+plymouth
+tlp
+tlp-pd

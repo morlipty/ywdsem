@@ -1,0 +1,10 @@
+[flags]
+expanded = true
+
+[memory_graph]
+zswap = true
+cache_memory = true
+
+[processes]
+default_sort = "mem"
+default_memory_value = true

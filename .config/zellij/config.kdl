@@ -2,7 +2,11 @@ show_startup_tips false
 simplified_ui true
 pane_frame_style "full"
 theme "catppuccin-mocha"
-keybinds preset="unlock-first" secondary="Alt Shift" unlock="Alt Shift a"
+keybinds preset="unlock-first" secondary="Alt Shift" unlock="Alt Shift a" {
+    shared_except "move" {
+        bind "Alt Shift m" { SwitchToMode "move"; }
+    }
+}
 
 plugins {
     about location="zellij:about"

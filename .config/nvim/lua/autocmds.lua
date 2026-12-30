@@ -24,7 +24,6 @@ autocmd('FileType', {
   end,
 })
 
--- Restore cursor position after reopening file
 autocmd('BufWinEnter', {
   desc = 'Restore cursor position after reopening file',
   group = augroup('restore_position'),
